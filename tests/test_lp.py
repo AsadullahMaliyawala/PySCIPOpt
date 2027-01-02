@@ -115,6 +115,24 @@ def test_lp():
     assert rstat2 == rstat
 
 
+def test_writeLP_readLP_str(tmp_path):
+    """writeLP and readLP must accept a plain str filename."""
+    lp = LP()
+    lp.addCols(2 * [[]])
+    lp.addRow(entries=[(0, 1), (1, 2)], lhs=5)
+    lp.chgObj(0, 1.0)
+    lp.chgObj(1, 4.0)
+
+    path = str(tmp_path / "test.lp")
+    lp.writeLP(path)
+    assert (tmp_path / "test.lp").exists()
+
+    lp2 = LP()
+    lp2.readLP(path)
+    assert lp2.ncols() == 2
+    assert lp2.nrows() == 1
+
+
 def test_getSides_range():
     lp = LP()
     lp.addCols(4 * [[]])

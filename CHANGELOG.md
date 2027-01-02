@@ -3,6 +3,7 @@
 ## Unreleased
 ### Added
 ### Fixed
+- Fixed `LP.writeLP()` and `LP.readLP()` raising a `TypeError` when given a `str` filename
 - Fixed `+=` on a `Variable` modifying the variable itself, so later constraints and objectives used the wrong expression
 - Fixed `addExprNonlinear()` ignoring constants in the expression and segfaulting for linear expressions
 - Fixed segfault when a model with a constraint handler is solved repeatedly

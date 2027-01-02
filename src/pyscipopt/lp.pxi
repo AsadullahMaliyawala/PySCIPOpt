@@ -32,7 +32,8 @@ cdef class LP:
         Keyword arguments:
         filename -- the name of the file to be used
         """
-        PY_SCIP_CALL(SCIPlpiWriteLP(self.lpi, filename))
+        absfile = str_conversion(abspath(filename))
+        PY_SCIP_CALL(SCIPlpiWriteLP(self.lpi, absfile))
 
     def readLP(self, filename):
         """Reads LP from a file.
@@ -40,7 +41,8 @@ cdef class LP:
         Keyword arguments:
         filename -- the name of the file to be used
         """
-        PY_SCIP_CALL(SCIPlpiReadLP(self.lpi, filename))
+        absfile = str_conversion(abspath(filename))
+        PY_SCIP_CALL(SCIPlpiReadLP(self.lpi, absfile))
 
     def infinity(self):
         """Returns infinity value of the LP.
